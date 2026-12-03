@@ -454,18 +454,19 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
 
 <section class="sec fade" id="s2"><span class="sec-tag">第二步</span><h2>失業給付，規則先看清楚</h2>
 <ul class="bul">
-  <li><b>條件</b>：非自願離職；離職退保前 3 年內，保險年資合計滿 1 年；到公立就業服務站登記求職。</li>
+  <li><b>條件</b>：非自願離職；離職退保前 3 年內，保險年資合計滿 1 年；具有工作能力及繼續工作意願；向公立就業服務機構辦理求職登記，自登記之日起 14 日內仍無法推介就業或安排職業訓練。</li>
   <li><b>每月發多少</b>：離職退保當月起前 6 個月平均月投保薪資的 60%。</li>
-  <li><b>最長領多久</b>：6 個月；離職時年滿 45 歲，最長 9 個月。</li>
+  <li><b>最長領多久</b>：6 個月；離職時年滿 45 歲，或領有身心障礙證明者，最長 9 個月。</li>
 </ul>
 <div class="zz-box">
   <label class="fld"><small>離職前 6 個月的平均月投保薪資（元）</small><input id="ub" data-s type="number" inputmode="numeric" min="0" autocomplete="off" placeholder="例：40000"></label>
   <p class="zz-mini">勞保／就保月投保薪資目前最高 45,800 元，超過以 45,800 算，以勞保局分級表為準。</p>
-  <div class="fld"><small>上面三個條件，你符合嗎？</small>
+  <p class="zz-mini">有扶養眷屬的人，每扶養一人另加 10%，最多加 20%（就保法 §19-1），這裡沒算進去。</p>
+  <div class="fld"><small>上面四個條件，你符合嗎？</small>
     <div class="zz-seg"><label><input type="radio" name="el" id="el_y" data-s>都符合</label><label><input type="radio" name="el" id="el_n" data-s checked>不確定，先當 0 算</label></div>
   </div>
-  <div class="fld"><small>離職時的年齡</small>
-    <div class="zz-seg"><label><input type="radio" name="ag" id="ag_45" data-s>年滿 45 歲</label><label><input type="radio" name="ag" id="ag_u" data-s checked>未滿 45 歲</label></div>
+  <div class="fld"><small>離職時的年齡，或身心障礙證明</small>
+    <div class="zz-seg"><label><input type="radio" name="ag" id="ag_45" data-s>年滿 45 歲，或領有身心障礙證明</label><label><input type="radio" name="ag" id="ag_u" data-s checked>未滿 45 歲，也沒有身心障礙證明</label></div>
   </div>
   <div class="zz-out">
     <div class="zz-ln"><span class="k">每月失業給付<small>投保薪資 × 60%</small></span><span class="v" id="b1">—</span></div>
@@ -478,7 +479,7 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
 </section>
 
 <section class="sec fade" id="s3"><span class="sec-tag">第三步</span><h2>過渡期，還差多少</h2>
-<p>失業給付以投保薪資算、補六成，空出來的四成要自己的錢補。算法：每月缺多少 × 預計找幾個月。找工作的時間比給付期長，超過的那幾個月整個月的花費都要自己出，頁面會一起算進去。</p>
+<p>失業給付是投保薪資的六成（投保薪資上限 45,800 元），跟你每月最少花費之間的差，要自己的錢補。算法：每月缺多少 × 預計找幾個月。找工作的時間比給付期長，超過的那幾個月整個月的花費都要自己出，頁面會一起算進去。</p>
 <div class="zz-box">
   <label class="fld"><small>預計找工作幾個月</small><input id="nm" data-s type="number" inputmode="numeric" min="0" autocomplete="off" placeholder="例：5"></label>
   <div class="zz-out">
@@ -495,7 +496,7 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
   <label class="fld"><small>你想準備幾個月的最少花費</small><input id="k1" data-s type="number" inputmode="numeric" min="0" autocomplete="off" placeholder="自己填"></label>
   <div class="out">目標：<b id="p1">—</b></div>
 </div>
-<div class="gr"><div class="h4" style="margin-top:0">第二筆，過渡期的錢</div>  <p class="qd">失業給付只補六成，每月最少花費和給付之間的差，加上換工作期間的開銷，學姊會另外留一筆。</p>
+<div class="gr"><div class="h4" style="margin-top:0">第二筆，過渡期的錢</div>  <p class="qd">失業給付是投保薪資的六成，每月最少花費和給付之間的差，加上換工作期間的開銷，學姊會另外留一筆。</p>
   <div class="out">目標（第三步算出來的）：<b id="p2">—</b></div>
 </div>
 <div class="gr"><div class="h4" style="margin-top:0">第三筆，持續在滾的長期投資</div>  <p class="qd">定期定額，長期投資一籃子大公司的指數型商品。有前兩筆墊著，這一筆比較有機會繼續放著。</p>
@@ -532,7 +533,8 @@ mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;pad
     <div class="zz-legal">一般觀念分享，不構成投資建議，投資有風險。數字請換成自己的。<br>聊天不提供個別投資建議。</div>
     <div class="fc">你填的數字只留在你的手機上：只在這支手機的瀏覽器裡計算和記住，不會傳出去，學姊也看不到。失業給付為估算，實際以勞保局核定為準。<br><button type="button" class="zz-clear" id="clr">清除我在這頁填的數字</button></div>
     <div class="zz-src"><b>資料來源</b><ol>
-      <li>勞動部〈失業給付〉（勞動保險司，更新 2022-01-18）：請領條件、60%、最長 6 個月／45 歲以上 9 個月</li>
+      <li>勞動部〈失業給付〉<a href="https://www.mol.gov.tw/topic/3075/6065/19561/" target="_blank" rel="noopener noreferrer">https://www.mol.gov.tw/topic/3075/6065/19561/</a></li>
+      <li>《就業保險法》第 11 條第 1 項第 1 款（請領條件）、第 16 條（最長 6 個月；年滿 45 歲或領有身心障礙證明者最長 9 個月）、第 19-1 條（扶養眷屬加給）<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050021</a></li>
       <li>勞動部勞工保險局 投保薪資分級表（月投保薪資最高 45,800 元）</li>
       <li>行政院主計總處〈115 年 8 月就業失業統計結果〉表 9：114 年失業者平均失業週數 19.9 週（全年齡）</li>
       <li>每月花費、找工作月數的示範數字為學姊隨手假設，沒有來源</li>
