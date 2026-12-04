@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>兩本帳表｜之之 你的財商學姊</title>
+<meta name="description" content="教育金一本、退休金一本。填孩子幾歲、幾年後要用、要用多少，頁面幫你算每月要撥多少；再加上退休那本，算兩本合計。">
+<meta property="og:title" content="兩本帳表｜之之學姊">
+<meta property="og:description" content="有小孩的學弟妹可以這樣分：教育金分段欄、退休那本三個數字換算、兩本合計每月撥多少。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta property="og:url" content="https://karta1902991.github.io/zhizhi-lp/two-books.html">
+<meta property="og:image" content="https://karta1902991.github.io/zhizhi-lp/og/two-books.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── 版型：沿用 2026-08-06-chatgpt-setup／2026-10-01-7-habits 的米色＋金橘 ── */
+:root{
+  --gold:#D4902A; --gold-bright:#E8A94A; --gold-dim:rgba(212,144,42,0.30);
+  /* 金色當「字」用時太淡（米色底上對比只有2.4）：小字用 gold-tx、大標用 gold-hd（2026-10-15） */
+  --gold-tx:#9A5F14; --gold-hd:#A8691A;
+  --bg:#F4F1EA; --bg2:#FBF8F2; --card:#FFFFFF; --card2:#FAF6EE;
+  --code:#12161f; --code-tx:#e6eaf2;
+  --text:#2c2a26; --dim:#6d6a62; --faint:#a8a39a; --ink:#2a2620;
+  --line:rgba(0,0,0,0.12);
+  --ok:#4a7c3f; --ok-bg:rgba(74,124,63,0.07); --ok-line:rgba(74,124,63,0.25);
+  --no:#b1431f; --no-bg:rgba(200,70,40,0.06); --no-line:rgba(200,70,40,0.22);
+  --dark:linear-gradient(160deg,#15110b 0%,#241a0e 100%);
+  --r-md:16px; --r-lg:22px; --pill:50px;
+  --bounce:400ms cubic-bezier(0.34,1.56,0.64,1);
+  --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC","Inter",sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);line-height:1.85;overflow-x:hidden;background:var(--bg);
+  background-image:radial-gradient(118% 54% at 50% 0%, rgba(212,144,42,0.16) 0%, rgba(212,144,42,0.05) 34%, rgba(244,241,234,0) 62%);
+  background-attachment:fixed;}
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.g1{position:absolute;width:min(60vw,680px);height:min(60vw,680px);border-radius:50%;background:radial-gradient(circle, rgba(212,144,42,0.13), rgba(212,144,42,0));top:-18%;right:-14%;filter:blur(20px);}
+.g2{position:absolute;width:min(50vw,560px);height:min(50vw,560px);border-radius:50%;background:radial-gradient(circle, rgba(212,178,120,0.12), rgba(212,178,120,0));bottom:-14%;left:-12%;filter:blur(22px);}
+.wrap{max-width:720px;margin:0 auto;position:relative;}
+.js .fade{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease;}
+.fade.vis{opacity:1;transform:translateY(0);}
+a{color:var(--gold-tx);text-decoration:none;}
+.g{color:var(--gold-tx);}
+
+/* ═════ ① 懸浮按鈕：電腦版掛右側、手機版浮在底部；滑到研究所介紹時自動收起 ═════ */
+.float-cta{position:fixed;z-index:40;transition:opacity .3s ease,transform .3s ease;}
+.float-cta.hide{opacity:0;pointer-events:none;}
+.fc-card{display:none;}
+.fc-pill{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1a1406;font-weight:900;font-size:15px;padding:14px 26px;border-radius:var(--pill);box-shadow:0 10px 28px rgba(120,80,20,0.32);white-space:nowrap;}
+.fc-pill .ar{transition:transform .2s;}
+.fc-pill:hover .ar{transform:translateX(3px);}
+/* 手機／平板：底部置中 */
+@media(max-width:1119px){
+  .float-cta{left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);}
+  .float-cta.hide{transform:translate(-50%,20px);}
+  body{padding-bottom:84px;}
+}
+/* 電腦：右側卡片 */
+@media(min-width:1120px){
+  .float-cta{top:120px;right:max(24px,calc((100vw - 720px)/2 - 272px));width:240px;}
+  .float-cta.hide{transform:translateX(16px);}
+  .fc-pill{display:none;}
+  .fc-card{display:block;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:20px 20px 22px;box-shadow:0 10px 34px rgba(120,90,30,0.13);}
+  .fc-card .k{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;color:var(--gold-tx);margin-bottom:10px;font-weight:500;}
+  .fc-card h4{font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.5;color:var(--ink);margin-bottom:9px;}
+  .fc-card p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:16px;}
+  .fc-card a{display:block;text-align:center;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:12px 14px;border-radius:var(--pill);box-shadow:0 6px 18px rgba(212,144,42,0.26);transition:transform var(--bounce);}
+  .fc-card a:hover{transform:translateY(-2px);}
+}
+
+/* ═════ 開頭：只交代「這頁是什麼」，自介移到最下面 ═════ */
+.hero{position:relative;z-index:1;padding:60px 30px 36px;}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;color:var(--gold-tx);margin-bottom:20px;font-weight:500;}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:36px;line-height:1.36;margin-bottom:14px;color:var(--ink);}
+.hero h1 .g,.fc-card h4 .g{color:var(--gold-hd);}
+/* 標題只在逗號、頓號後面換行，不會剩一個字掉到下一行（2026-10-15；瀏覽器內建的 balance 會把中文詞拆成兩半，不用） */
+.nw{display:inline-block;}
+.hero-sub,.sec>p,.ch-body p,.tipline{text-wrap:pretty;}
+.hero .h-sub{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-tx);margin-bottom:14px;}
+.hero-sub{font-size:15px;color:var(--dim);line-height:1.85;margin-bottom:24px;}
+/* 這頁有什麼：數字跟單位寫在一起，點了直接跳到那一段 */
+.toc{margin-bottom:24px;}
+.toc .tt{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:0.05em;margin-bottom:8px;}
+.toc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+.toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--pill);padding:9px 16px;font-size:14px;font-weight:700;color:var(--ink);transition:border-color .2s;}
+.toc a:hover{border-color:var(--gold);}
+.toc a b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.toc a i{font-style:normal;color:var(--gold-tx);font-size:12px;}
+/* 自介卡：全站固定。上面一句是對讀者的承諾，下面是證明 */
+.mid-intro{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:16px 20px;margin-bottom:24px;}
+.mid-intro .slogan{font-family:var(--serif);font-weight:900;font-size:min(18px,4vw);white-space:nowrap;line-height:1.45;color:var(--ink);margin-top:12px;}
+
+.mid-intro .who{display:flex;align-items:center;gap:14px;}
+.mid-intro .who img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.mid-intro .nm{font-weight:900;font-size:16px;line-height:1.3;color:var(--ink);}
+.mid-intro .tt2{font-size:12px;color:var(--dim);line-height:1.4;}
+.mid-intro .proof{display:flex;align-items:flex-end;gap:14px;border-top:1px dashed var(--line);margin-top:12px;padding-top:11px;}
+.mid-intro .num{flex-shrink:0;line-height:1.2;}
+.mid-intro .num .d{font-size:11px;color:var(--dim);}
+.mid-intro .num .v{font-family:"Inter";font-weight:800;font-size:18px;color:var(--gold-hd);white-space:nowrap;}
+.mid-intro .txt{font-size:14.5px;line-height:1.6;color:var(--text);padding-left:14px;border-left:1px solid var(--line);}
+.mid-intro .txt b{color:var(--ink);}
+.m-br{display:none;}
+
+/* ═════ ② 乾貨區 ═════ */
+.sec{position:relative;z-index:1;padding:38px 30px;border-top:1px solid var(--line);}
+.sec-tag{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.sec h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:14px;color:var(--ink);}
+.sec>p{font-size:15px;color:var(--text);line-height:1.9;margin-bottom:14px;}
+.tipline{font-size:13.5px;color:var(--dim);line-height:1.75;border-left:2px solid var(--gold-dim);padding-left:14px;margin:13px 0 2px;}
+.tipline b{color:var(--gold-tx);}
+
+.tblwrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;}
+.tbl th{background:rgba(212,144,42,0.12);color:var(--gold-tx);font-weight:700;text-align:left;padding:10px 13px;border-bottom:2px solid var(--gold-dim);white-space:nowrap;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6;}
+.tbl td:first-child{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.tbl td:nth-child(2){font-weight:700;color:var(--ink);white-space:nowrap;}
+.tbl tr:last-child td{border-bottom:none;}
+
+.acc{display:flex;flex-direction:column;gap:10px;}
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+details.ch[open]{border-color:var(--gold-dim);box-shadow:0 4px 18px rgba(120,90,30,0.07);}
+details.ch summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:16px 18px;user-select:none;}
+details.ch summary::-webkit-details-marker{display:none;}
+.ch-n{flex-shrink:0;min-width:34px;height:30px;border-radius:8px;background:rgba(212,144,42,0.14);border:1px solid var(--gold-dim);color:var(--gold-tx);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;}
+.ch-t{flex:1;font-weight:700;font-size:14.5px;line-height:1.4;}
+.ch-t .en{font-weight:400;color:var(--dim);font-size:13px;}
+.ch-mk{flex-shrink:0;width:22px;height:22px;position:relative;}
+.ch-mk::before,.ch-mk::after{content:"";position:absolute;background:var(--gold);border-radius:2px;transition:transform .25s ease,opacity .25s;}
+.ch-mk::before{top:10px;left:4px;width:14px;height:2px;}
+.ch-mk::after{top:4px;left:10px;width:2px;height:14px;}
+details.ch[open] .ch-mk::after{transform:rotate(90deg);opacity:0;}
+.ch-body{padding:6px 18px 18px;border-top:1px solid var(--line);}
+.ch-body p{font-size:14px;line-height:1.82;margin:10px 0;}
+.pos{background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin:10px 0 2px;font-size:13.6px;line-height:1.72;}
+.pos b{color:var(--gold-tx);}
+.judge{border-radius:12px;padding:11px 14px;margin:7px 0;font-size:13.6px;line-height:1.72;}
+.judge.no{background:var(--no-bg);border:1px solid var(--no-line);color:#7a3320;}
+.judge.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.judge .jl{font-weight:700;font-size:12.5px;letter-spacing:0.05em;display:block;margin-bottom:2px;}
+.judge.no .jl{color:var(--no);}
+.judge.ok .jl{color:var(--ok);}
+
+.cp{background:var(--code);border:2px solid var(--gold);border-radius:var(--r-md);padding:16px;margin:12px 0 2px;position:relative;box-shadow:0 10px 34px rgba(120,90,30,0.16);}
+.cp .pl{min-height:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:0.08em;color:var(--gold-bright);margin-bottom:11px;max-width:calc(100% - 96px);}
+.cp pre{font-family:var(--mono);font-size:13px;line-height:1.85;color:var(--code-tx);white-space:pre-wrap;word-break:break-word;}
+.cp .ph{color:var(--gold-bright);}
+.copy-btn{position:absolute;top:8px;right:8px;min-height:44px;background:var(--gold);border:1px solid var(--gold);color:#1a1406;font-family:var(--sans);font-size:13.5px;font-weight:700;padding:0 18px;border-radius:50px;cursor:pointer;}
+
+.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;border-bottom:1px dashed var(--line);}
+.ck:last-of-type{border-bottom:none;}
+.ck input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:19px;height:19px;margin-top:4px;border:2px solid var(--gold-dim);border-radius:5px;background:var(--bg2);cursor:pointer;position:relative;transition:all .18s;}
+.ck input:checked{background:var(--gold);border-color:var(--gold);}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #1a1406;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.ck span{font-size:14.5px;line-height:1.7;}
+.ck input:checked + span{color:var(--faint);text-decoration:line-through;}
+.cklist{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:8px 18px;}
+
+/* ═════ ③ 研究所介紹：跟上面同一套米色＋白卡，不另外換成深色 ═════ */
+.inst{position:relative;z-index:1;padding:44px 30px 40px;border-top:1px solid var(--line);}
+.inst .kk{display:inline-block;background:rgba(212,144,42,0.14);color:var(--gold-tx);font-size:13px;font-weight:700;padding:5px 15px;border:1px solid var(--gold-dim);border-radius:var(--pill);margin-bottom:16px;letter-spacing:0.05em;}
+.inst h2{font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.42;margin-bottom:16px;color:var(--ink);}
+.inst h2 .g{color:var(--gold-hd);}
+.inst .lead{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.7;color:var(--ink);margin-bottom:16px;padding-left:14px;border-left:3px solid var(--gold);}
+.founder{margin-bottom:24px;}
+.founder p{font-size:14.5px;line-height:1.9;color:var(--text);margin-bottom:10px;}
+.founder p b{color:var(--gold-tx);}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px;}
+.big .b{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 10px;text-align:center;}
+.big .bn{font-family:"Inter";font-weight:800;font-size:24px;color:var(--gold-hd);line-height:1.1;}
+.big .bl{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5;}
+.inst h3{font-family:var(--serif);font-weight:900;font-size:18px;margin:6px 0 14px;color:var(--ink);}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px;}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;}
+.tool.main{grid-column:1 / -1;border-color:var(--gold-dim);border-left:3px solid var(--gold);background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);}
+.tool .tn{font-weight:900;font-size:15px;color:var(--ink);margin-bottom:4px;}
+.tool .tn em{font-style:normal;font-size:11px;font-weight:700;color:#1a1406;background:var(--gold);border-radius:50px;padding:1px 8px;margin-left:6px;vertical-align:2px;}
+.tool .tn em.soon{background:rgba(0,0,0,0.08);color:var(--dim);}
+.tool .td{font-size:13px;color:var(--dim);line-height:1.7;}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:4px 18px 16px;margin-bottom:30px;}
+.qa .q{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:14px 0 4px;}
+.qa .q::before{content:"Q";color:var(--gold-tx);font-family:"Inter";font-weight:800;margin-right:8px;}
+.qa .a{font-size:13.8px;color:var(--dim);line-height:1.8;}
+.fit .f{display:flex;gap:10px;font-size:14px;line-height:1.7;margin-bottom:9px;color:var(--text);}
+.fit .f::before{content:"\2714";color:var(--gold-tx);font-weight:700;flex-shrink:0;}
+.btn-wrap{text-align:center;margin-top:30px;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold-dim);border-radius:var(--r-lg);padding:26px 18px;}
+.skbtn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a1406;border-radius:var(--pill);padding:17px 46px;font-weight:900;font-size:18px;box-shadow:0 8px 28px rgba(212,144,42,0.30);transition:transform var(--bounce);position:relative;overflow:hidden;}
+.skbtn:hover{transform:translateY(-3px);}
+.skbtn::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent);transform:skewX(-25deg);animation:shine 3.4s ease-in-out infinite;}
+@keyframes shine{0%{left:-100%;}22%{left:160%;}100%{left:160%;}}
+.btn-note{margin-top:14px;font-size:13px;color:var(--dim);}
+
+.footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px 30px 40px;text-align:center;}
+.footer .fa{font-style:italic;font-size:14px;color:var(--gold-tx);font-weight:700;}
+.footer .fc{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.7;}
+
+/* ── 手機版 ── */
+@media(max-width:600px){
+  .hero{padding:40px 20px 28px;}
+  .hero h1{font-size:28px;}
+  .sec{padding:32px 20px;}
+  .sec h2{font-size:21px;}
+  .mid-intro .proof{flex-direction:column;align-items:flex-start;gap:6px;}
+  .mid-intro .num{display:flex;align-items:baseline;gap:8px;}
+  .mid-intro .num .d{font-size:13px;}
+  .mid-intro .txt{padding-left:0;border-left:none;}
+  .m-br{display:inline;}
+  .tbl{font-size:13px;}
+  .tbl th,.tbl td{padding:10px 10px;}
+  details.ch summary{padding:15px 16px;align-items:flex-start;}
+  .ch-t .en{display:block;margin-top:3px;}
+  .ch-mk{margin-top:4px;}
+  .inst{padding:34px 20px 32px;}
+  .inst h2{font-size:21px;}
+  .founder p{font-size:min(14.5px,calc((100vw - 40px) / 26.5));}
+  .big .bn{font-size:20px;}
+  .tools{grid-template-columns:1fr;}
+  .skbtn{font-size:16px;padding:15px 26px;white-space:nowrap;}
+  .footer{padding:20px 20px 36px;}
+}
+
+/* 手機開了「減少動態效果」：不淡入、不閃光、不平滑捲動（2026-10-15） */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .fade{opacity:1;transform:none;transition:none;}
+  .skbtn::after{animation:none;}
+}
+
+/* ── 產生器補充：Notion 內容常見的格式 ── */
+.sec p{font-size:15px;line-height:1.9;margin:0 0 12px;}
+.sec .sub-h{font-size:16.5px;}
+.sub-h{font-family:var(--serif);font-weight:700;color:var(--gold-tx);margin:22px 0 8px;line-height:1.5;}
+.h4{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);margin:18px 0 6px;}
+.sec ul.bul,.ch-body ul.bul{margin:6px 0 12px;}
+.bul li ul.bul,.steps li ul.bul{margin:6px 0 2px;}
+ol.steps{list-style:none;margin:8px 0 12px;counter-reset:s;}
+ol.steps>li{position:relative;padding-left:33px;margin-bottom:10px;font-size:14px;line-height:1.75;counter-increment:s;}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1406;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.bul li{list-style:none;position:relative;padding-left:20px;font-size:14px;line-height:1.75;margin-bottom:7px;}
+.bul li::before{content:"\2726";position:absolute;left:0;color:var(--gold-tx);}
+.pos p{margin:0 0 6px;font-size:13.8px;}
+.pos p:last-child{margin-bottom:0;}
+.tipline p{margin:0;}
+code{font-family:var(--mono);font-size:.9em;background:rgba(212,144,42,0.12);border-radius:4px;padding:1px 5px;}
+.cp{padding-top:58px;}
+.cp{margin:10px 0 14px;box-shadow:none;border-width:1px;}
+.tbl.gen td:first-child{font-family:inherit;font-weight:700;color:var(--ink);}
+.tbl.gen td:nth-child(2){white-space:normal;font-weight:400;color:var(--text);}
+.tbl.gen th{white-space:normal;}
+details.mini{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:8px 0;}
+details.mini summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:14px;}
+.mini-body{padding:0 14px 12px;}
+.cklist{margin:8px 0 12px;}
+a.dl{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#1a1406;font-weight:900;font-size:14px;padding:11px 20px;border-radius:var(--pill);margin:4px 0 14px;box-shadow:0 6px 18px rgba(212,144,42,0.26);}
+@media(max-width:600px){
+  .sec p{font-size:14.5px;}
+  .tblwrap{overflow:visible;border:none;background:none;}
+  .tbl.gen thead{display:none;}
+  .tbl.gen,.tbl.gen tbody,.tbl.gen tr,.tbl.gen td{display:block;width:100%;}
+  .tbl.gen tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px;}
+  .tbl.gen td{border:none;padding:2px 0;font-size:13.5px;}
+  .tbl.gen td:first-child{font-size:14.5px;margin-bottom:2px;}
+  .tbl.gen td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);color:var(--dim);font-size:12px;}
+}
+
+/* ── 預覽頁補充（2026-11-27 對標批次）：長網址、長指令在手機上自己換行；行內指令旁邊的小複製鈕；待補標記 ── */
+.sec a{overflow-wrap:anywhere;}
+code{overflow-wrap:anywhere;}
+.tbl.gen td{overflow-wrap:anywhere;}
+.copy-mini{display:inline-flex;align-items:center;vertical-align:1px;margin-left:4px;min-height:26px;padding:0 10px;border-radius:50px;border:1px solid var(--gold-dim);background:var(--bg2);color:var(--gold-tx);font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;}
+.copy-mini.ok{background:var(--gold);border-color:var(--gold);color:#1a1406;}
+mark.todo{background:#ffe3a3;color:#7a3320;font-weight:700;border-radius:4px;padding:0 4px;}
+.sub-h[id]{scroll-margin-top:16px;}
+
+/* ── v2 補充（2026-11-28）：Q 版頭像不用圓框裁切；長清單的程式碼框字小一點 ── */
+.mid-intro .who img{object-fit:contain;background:var(--bg2);}
+.ch-body .cp pre{font-size:12.5px;}
+
+/* ── 本金表計算機（之寧 monthly-3000 加的） ── */
+.calc{background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--r-md);padding:20px 18px;margin:12px 0;box-shadow:0 6px 18px rgba(120,80,20,0.08)}
+.calc label{font-weight:700;font-size:15px}
+.amt{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+.amt input{width:160px;font-size:24px;font-weight:700;padding:8px 12px;border:1.5px solid var(--gold);border-radius:12px;background:var(--bg2);color:var(--ink);font-family:var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chips button{font-size:14px;padding:6px 14px;border-radius:var(--pill);border:1px solid var(--gold-dim);background:rgba(212,144,42,0.08);color:var(--gold-tx);font-weight:700;font-family:var(--sans)}
+.ptbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.ptbl td{padding:10px 4px;border-bottom:1px dashed var(--line);white-space:nowrap;width:auto;color:var(--text);font-family:var(--sans)}
+.ptbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ptbl tr.hi td{color:var(--gold-tx);font-size:20px;font-family:var(--serif);font-weight:900}
+.slot{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px}
+.slot input{width:110px;font-size:17px;padding:6px 10px;border:1px solid var(--gold-dim);border-radius:10px;background:var(--bg2);font-family:var(--sans)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.days label{font-size:14px;text-align:center;border:1px solid var(--gold-dim);border-radius:10px;padding:10px 0;background:var(--card);cursor:pointer;user-select:none;color:var(--dim)}
+.days input{display:none}
+.days label.on{background:var(--gold);border-color:var(--gold);color:#1a1406;font-weight:700}
+
+.rl{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;border-bottom:1px dashed var(--line);padding:9px 0;font-size:15px}
+.rl input{width:120px;font-size:17px;padding:6px 10px;border:1px solid var(--gold-dim);border-radius:10px;background:var(--bg2);font-family:var(--sans)}
+.mon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mon div{border:1px solid var(--gold-dim);border-radius:10px;padding:8px;background:var(--card);font-size:13px}
+.mon b{display:block;color:var(--gold-tx);font-size:14px}
+.mon input{width:100%;border:none;border-bottom:1px dashed var(--line);font-size:16px;background:transparent;font-family:var(--sans);padding:4px 0}
+/* ── 第二批領取頁共用（2026-11-30：測驗、填空、勾選、複製） ── */
+.note{display:block;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.7;margin:0 0 20px;background:var(--ok-bg);border:1px solid var(--ok-line);color:#2f5228;}
+.note.warn{background:rgba(212,144,42,0.08);border-color:var(--gold-dim);color:var(--text);}
+.note b{font-weight:700;}
+.qc{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 16px 14px;margin:0 0 10px;transition:border-color .2s,box-shadow .2s;}
+.qc.done{border-color:var(--gold);box-shadow:0 4px 16px rgba(120,90,30,0.08);}
+.qh{display:flex;gap:10px;align-items:baseline;margin-bottom:4px;}
+.qn{font-family:var(--mono);font-size:12px;color:var(--gold-tx);flex-shrink:0;}
+.qt{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);line-height:1.5;}
+.qd{font-size:14px;color:var(--dim);line-height:1.75;margin:4px 0 8px;}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--gold-dim);border-radius:12px;padding:11px 14px;margin-top:8px;font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.opt b{font-family:"Inter";font-weight:800;color:var(--gold-tx);flex-shrink:0;}
+.opt.on{background:var(--gold);border-color:var(--gold);color:#1a1406;font-weight:700;}
+.opt.on b{color:#1a1406;}
+.prog{font-size:14px;color:var(--dim);margin:6px 0 0;}
+.prog b{font-family:"Inter";color:var(--gold-tx);}
+.res{display:none;background:linear-gradient(165deg,var(--card) 0%,var(--card2) 100%);border:1.5px solid var(--gold);border-radius:var(--r-lg);padding:20px 18px;margin:14px 0 4px;scroll-margin-top:16px;}
+.res.show{display:block;}
+.res .rk{font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:var(--gold-tx);}
+.res .rn{font-family:var(--serif);font-weight:900;font-size:26px;color:var(--ink);margin:4px 0 8px;line-height:1.35;}
+.res p{font-size:15px;line-height:1.85;margin:0 0 10px;}
+.res .blist{margin:4px 0 10px;}
+.tcard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:14px 16px;margin:0 0 10px;}
+.tcard h3{font-family:var(--serif);font-weight:900;font-size:18px;color:var(--ink);margin-bottom:4px;}
+.tcard p{font-size:14.5px;line-height:1.8;margin:0 0 6px;}
+.tcard .lb{display:inline-block;font-size:12.5px;font-weight:700;color:var(--gold-tx);background:rgba(212,144,42,0.12);border-radius:6px;padding:0 7px;margin-right:6px;}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--pill);border:1px solid var(--gold);background:var(--card);color:var(--gold-tx);font-family:var(--sans);font-size:14.5px;font-weight:700;cursor:pointer;margin:8px 8px 0 0;}
+.btn2.solid{background:var(--gold);color:#1a1406;}
+.btn2.ok{background:var(--ok);border-color:var(--ok);color:#fff;}
+.fld{display:block;margin:8px 0 0;}
+.fld small{display:block;font-size:13px;color:var(--dim);margin-bottom:4px;line-height:1.5;}
+.fld textarea,.fld input{display:block;width:100%;font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--bg2);border:1px solid var(--gold-dim);border-radius:10px;padding:9px 12px;line-height:1.6;}
+.fld textarea{resize:vertical;min-height:72px;}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,144,42,0.15);}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 10px;}
+.gr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin-bottom:10px;}
+.gr .out{font-size:14px;color:var(--dim);margin-top:10px;line-height:1.7;}
+.gr .out b{color:var(--gold-tx);font-family:"Inter";font-weight:800;}
+.ck.on span{color:var(--faint);text-decoration:line-through;}
+.ck.keep.on span{color:var(--gold-tx);text-decoration:none;font-weight:700;}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#1a1406;}
+.chips button{min-height:40px;cursor:pointer;}
+.stat2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 6px;}
+.st{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--r-md);padding:16px 12px;text-align:center;}
+.st .sl{font-size:13px;color:var(--dim);font-weight:700;}
+.st .sv{font-family:"Inter";font-weight:800;font-size:34px;color:var(--gold-hd);line-height:1.2;margin:4px 0;}
+.st .sv small{font-family:var(--sans);font-size:17px;font-weight:700;margin-left:2px;}
+.st .sd{font-size:13px;color:var(--dim);line-height:1.6;}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 4px;}
+.five input{width:100%;min-width:0;font-size:16px;text-align:center;padding:8px 2px;border:1px solid var(--gold-dim);border-radius:10px;background:var(--bg2);font-family:var(--sans);color:var(--ink);}
+.five label{font-size:12px;color:var(--dim);text-align:center;display:block;}
+@media(max-width:600px){
+  .grid3{grid-template-columns:1fr;}
+  .res .rn{font-size:23px;}
+  .st .sv{font-size:30px;}
+}
+/* ── 第三批領取頁（2026-12-01：三格分帳、房貸負擔率、寬限期清單）；class 一律 zn- 開頭，不跟模板撞名 ── */
+.zn-box{background:var(--card);border:1px solid var(--gold-dim);border-radius:var(--r-md);padding:16px 16px 14px;margin:12px 0;box-shadow:0 6px 18px rgba(120,80,20,0.08);}
+.zn-box>.h4:first-child{margin-top:0;}
+.zn-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:9px 0;border-bottom:1px dashed var(--line);}
+.zn-row:last-child{border-bottom:none;}
+.zn-lb{font-size:15px;font-weight:700;color:var(--ink);line-height:1.5;}
+.zn-lb small{display:block;font-weight:400;font-size:12.5px;color:var(--dim);}
+.zn-in{display:flex;align-items:center;gap:6px;}
+.zn-in input{width:150px;min-width:0;font-size:18px;font-weight:700;padding:7px 10px;border:1.5px solid var(--gold-dim);border-radius:10px;background:var(--bg2);color:var(--ink);font-family:var(--sans);text-align:right;}
+.zn-in input:focus,.zn-pct:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,144,42,0.15);}
+.zn-in span{font-size:14px;color:var(--dim);white-space:nowrap;}
+.zn-in.zn-lg input{width:170px;font-size:22px;border-color:var(--gold);}
+.zn-hint{width:100%;text-align:right;font-size:12.5px;color:var(--dim);min-height:1em;line-height:1.4;}
+.zn-bk{border-top:1px dashed var(--line);padding:12px 0 8px;}
+.zn-bk-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.zn-bk-nm{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--ink);}
+.zn-bk-nm i{font-style:normal;color:var(--gold-tx);margin-right:4px;}
+.zn-money{font-family:"Inter";font-weight:800;font-size:20px;color:var(--gold-hd);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.zn-money small{font-family:var(--sans);font-size:13px;font-weight:700;margin-left:2px;}
+.zn-bk-ds{font-size:13px;color:var(--dim);line-height:1.6;margin-top:2px;}
+.zn-ctl{display:flex;align-items:center;gap:10px;margin-top:6px;}
+.zn-ctl input[type=range]{flex:1;min-width:0;accent-color:var(--gold);height:30px;}
+.zn-pct{width:68px;font-size:17px;font-weight:700;text-align:right;padding:6px 8px;border:1.5px solid var(--gold-dim);border-radius:10px;background:var(--bg2);color:var(--ink);font-family:var(--sans);}
+.zn-ctl span{font-size:14px;color:var(--dim);}
+.zn-st{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.7;background:rgba(212,144,42,0.08);border:1px solid var(--gold-dim);color:var(--text);}
+.zn-st b{font-family:"Inter";font-weight:800;}
+.zn-st.ok{background:var(--ok-bg);border-color:var(--ok-line);color:#2f5228;}
+.zn-st.no{background:var(--no-bg);border-color:var(--no-line);color:#7a3320;}
+.zn-res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;}
+.zn-res>div{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:12px 10px;text-align:center;}
+.zn-res .k{font-size:13px;color:var(--dim);font-weight:700;line-height:1.4;}
+.zn-res .v{font-family:"Inter";font-weight:800;font-size:26px;color:var(--gold-hd);line-height:1.25;margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.zn-res .v small{font-family:var(--sans);font-size:14px;font-weight:700;margin-left:2px;}
+.zn-res .d{font-size:12.5px;color:var(--dim);line-height:1.5;}
+.zn-res .full{grid-column:1 / -1;}
+.zn-bar{position:relative;height:16px;border-radius:50px;background:rgba(0,0,0,0.07);margin:30px 0 6px;}
+.zn-fill{position:absolute;left:0;top:0;bottom:0;border-radius:50px;background:var(--gold);max-width:100%;transition:width .3s ease;}
+.zn-line{position:absolute;top:-24px;bottom:-4px;border-left:2px dashed var(--no);}
+.zn-line span{position:absolute;top:0;left:4px;font-size:11.5px;font-weight:700;color:var(--no);white-space:nowrap;}
+.zn-barlb{display:flex;justify-content:space-between;font-size:13.5px;color:var(--text);margin-top:12px;}
+.zn-barlb b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+.zn-btns{margin:6px 0 4px;}
+.zn-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold-dim);border-radius:var(--r-md);padding:14px 16px 12px;margin:0 0 12px;transition:border-color .2s;}
+.zn-item.done{border-left-color:var(--ok);}
+.zn-item-hd{display:flex;gap:10px;align-items:flex-start;}
+.zn-item-n{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1a1406;font-family:"Inter";font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.zn-item-t{font-family:var(--serif);font-weight:900;font-size:18px;color:var(--ink);line-height:1.5;}
+.zn-item p{font-size:14.5px;line-height:1.8;margin:8px 0 6px;}
+.zn-done{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;}
+.zn-done input{width:20px;height:20px;accent-color:var(--ok);}
+.zn-debt{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:8px 0;}
+.zn-debt-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--gold-tx);}
+.zn-debt-hd button{border:none;background:none;color:var(--dim);font-size:13px;font-family:var(--sans);cursor:pointer;min-height:32px;padding:0 4px;}
+.zn-g2{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;}
+.zn-g2 .fld input{font-size:16px;padding:7px 10px;}
+.zn-g2 .full{grid-column:1 / -1;}
+.zn-prog{font-size:15px;font-weight:700;color:var(--ink);margin:4px 0 12px;}
+.zn-prog b{font-family:"Inter";color:var(--gold-tx);font-size:18px;}
+.zn-src{font-size:12.5px;color:var(--dim);line-height:1.6;margin-top:6px;}
+@media(max-width:600px){
+  .zn-in input{width:140px;}
+  .zn-in.zn-lg input{width:160px;}
+  .zn-res .v{font-size:23px;}
+}
+
+/* ── 房貸族四格表（2026-12-03）：四格顏色跟輪播一致（房子紅、日子黃、預備綠、以後藍） ── */
+.zn-c4{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:1px;}
+.c-h{background:#E3572F;} .c-d{background:#EFB300;} .c-r{background:#2E9E68;} .c-l{background:#3E64DA;}
+.zn-stack{display:flex;height:18px;border-radius:50px;overflow:hidden;background:rgba(0,0,0,0.07);margin:14px 0 6px;}
+.zn-stack>div{height:100%;transition:width .3s ease;}
+.zn-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--dim);}
+.zn-res .v.neg{color:var(--no);}
+.zn-eq{font-size:14px;color:var(--dim);margin-top:10px;line-height:1.7;text-align:center;}
+.zn-hint.bad{color:var(--no);font-weight:700;}
+.zn-eq b{font-family:"Inter";font-weight:800;color:var(--gold-tx);}
+
+
+/* ── 兩本帳表（2026-12-04）：兩本顏色跟輪播一致（教育金黃、退休藍） ── */
+.c-e{background:#E9B824;} .c-t{background:#1F3B6E;}
+.zn-seg{background:var(--bg2);border:1px solid var(--line);border-left:3px solid #E9B824;border-radius:12px;padding:10px 12px 12px;margin:10px 0;}
+.zn-seg-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:700;color:var(--ink);}
+.zn-seg-hd span{font-size:13px;color:var(--gold-tx);font-weight:700;}
+.zn-seg .fld small{margin-bottom:2px;}
+.zn-seg .fld input{font-size:16px;padding:7px 10px;}
+.zn-seg .zn-hint{text-align:left;}
+.zn-seg .zn-st{margin-top:10px;font-size:14px;}
+.zn-fx{font-size:13.5px;color:var(--ink);background:rgba(212,144,42,0.08);border:1px dashed var(--gold-dim);border-radius:10px;padding:9px 12px;margin:4px 0 10px;line-height:1.7;}
+.zn-bk2{background:var(--card);border:1px solid var(--line);border-left:4px solid #E9B824;border-radius:var(--r-md);padding:12px 14px 12px;margin:10px 0;}
+.zn-bk2.t{border-left-color:#1F3B6E;}
+.zn-bk2 .zn-g2 .fld input{font-size:16px;}
+.zn-bk2 .zn-hint{text-align:left;}
+.zn-out3{display:grid;grid-template-columns:1fr;gap:0;margin-top:8px;}
+.zn-out3 .ln{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;}
+.zn-out3 .ln:last-child{border-bottom:none;}
+.zn-out3 .ln .v{font-family:"Inter";font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.zn-out3 .ln.hi .v{color:var(--gold-hd);font-size:20px;}
+.zn-out3 .ln small{display:block;font-size:12px;color:var(--dim);}
+.btn2[disabled]{opacity:.45;cursor:not-allowed;}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=' js';</script>
+<div class="glow"><div class="g1"></div><div class="g2"></div></div>
+<div class="float-cta" id="float-cta">
+  <a class="fc-pill" href="https://line.me/ti/p/@570ojvkp" target="_blank" rel="noopener noreferrer">加 LINE，學姊陪你把表填完 <span class="ar">→</span></a>
+  <div class="fc-card">
+    <div class="k">NEXT STEP</div>
+    <h4>表填到一半？<br><span class="g">學姊陪你填完</span></h4>
+    <p>回 IG 私訊或加官方 LINE，學姊在私訊陪你把表填完。</p>
+    <a href="https://line.me/ti/p/@570ojvkp" target="_blank" rel="noopener noreferrer">加 LINE，學姊陪你把表填完 →</a>
+  </div>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">兩本帳表 · 留言「兩本帳」領取</div>
+    <h1><span class="nw">教育金一本，</span><br><span class="g">退休金一本</span></h1>
+    <div class="h-sub"><span class="nw">學姊整理，</span><span class="nw">有小孩的學弟妹可以這樣分兩本帳</span></div>
+    <p class="hero-sub">孩子的教育金存了，自己的退休金呢？這頁有四樣：教育金分段欄、退休那本三個數字換算、<span class="nw">兩本帳空白欄、</span>兩本都撥不滿時<span class="nw">先縮小再調高的小流程。</span>欄位裡先放學姊的假設數字，換成你自己的就好。</p>
+    <div class="mid-intro">
+      <div class="who">
+        <img alt="之之" src="data:image/jpeg;base64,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">
+        <div><div class="nm">之之</div><div class="tt2">你的財商學姊｜@cn91135</div></div>
+      </div>
+      <div class="slogan">不一樣的資金運用順序，<span class="g">造就不一樣的結果。</span></div>
+      <div class="proof">
+        <div class="num"><div class="d">我教的就一件事</div><div class="v">用錢的順序</div></div>
+        <div class="txt"><b>先分格、先預留，</b><br class="m-br">再決定每一塊錢去哪裡。</div>
+      </div>
+    </div>
+    <nav class="toc">
+      <div class="tt">這頁有</div>
+      <ul>
+        <li><a href="#s1">教育金分段欄<i>↓</i></a></li>
+        <li><a href="#s2">退休那本<b>3</b>個數字<i>↓</i></a></li>
+        <li><a href="#s3">兩本帳空白欄<i>↓</i></a></li>
+        <li><a href="#s4">撥不滿<b>3</b>步<i>↓</i></a></li>
+        <li><a href="#cta">學姊陪你填<i>↓</i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+<section class="sec fade" id="s1"><span class="sec-tag">工具一</span><h2>教育金，用孩子的年紀分段</h2>
+<p>每一段先寫下幾年後要用（頁面會換成孩子幾歲）、要用多少，頁面幫你算每月要撥多少。到期前一年，再回頭看一次。</p>
+<div class="note">你填的數字只留在你的手機上，不會傳出去。這支手機的瀏覽器會記住你填過的，下次打開還在；想重來就按最下面的「清空重填」。</div>
+<div class="note warn"><b>數字為假設，每個人不同，請換成自己的。</b>第 1 段先放學姊的假設：<span class="nw">孩子 5 歲、</span><span class="nw">8 年後要用到 60 萬。</span>沒有第 2、3 段就留空。</div>
+<div class="zn-box">
+  <div class="zn-row"><label class="zn-lb" for="age">孩子現在幾歲<small>用來看每一段要用的時候，孩子幾歲</small></label><div class="zn-in"><input id="age" data-s="age" type="number" inputmode="numeric" min="0" max="30" autocomplete="off" value="5"><span>歲</span></div><div class="zn-hint" id="agew"></div></div>
+  <div class="zn-fx">每月要撥 ＝（這段要用多少 − 已經存了）÷（幾年後要用 × 12 個月）<br>算出來有小數就<b>無條件進位</b>到元；沒算利息。</div>
+  <div class="zn-seg">
+    <div class="zn-seg-hd">第 1 段（學姊的假設）<span id="eh1"></span></div>
+    <div class="zn-g2">
+      <label class="fld"><small>幾年後要用（年）</small><input id="ey1" data-s="ey1" type="number" inputmode="numeric" min="0" max="50" autocomplete="off" value="8"></label>
+      <label class="fld"><small>這段要用多少（元）</small><input id="ea1" data-s="ea1" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off" value="600000"></label>
+      <div class="zn-hint" id="ey1w"></div><div class="zn-hint" id="ea1w"></div>
+      <label class="fld full"><small>這段已經存了多少（選填，沒有就留空）</small><input id="es1" data-s="es1" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"></label>
+      <div class="zn-hint full" id="es1w"></div>
+    </div>
+    <div class="zn-st" id="eo1">—</div>
+  </div>
+  <div class="zn-seg">
+    <div class="zn-seg-hd">第 2 段（選填）<span id="eh2"></span></div>
+    <div class="zn-g2">
+      <label class="fld"><small>幾年後要用（年）</small><input id="ey2" data-s="ey2" type="number" inputmode="numeric" min="0" max="50" autocomplete="off"></label>
+      <label class="fld"><small>這段要用多少（元）</small><input id="ea2" data-s="ea2" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"></label>
+      <div class="zn-hint" id="ey2w"></div><div class="zn-hint" id="ea2w"></div>
+      <label class="fld full"><small>這段已經存了多少（選填，沒有就留空）</small><input id="es2" data-s="es2" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"></label>
+      <div class="zn-hint full" id="es2w"></div>
+    </div>
+    <div class="zn-st" id="eo2">—</div>
+  </div>
+  <div class="zn-seg">
+    <div class="zn-seg-hd">第 3 段（選填）<span id="eh3"></span></div>
+    <div class="zn-g2">
+      <label class="fld"><small>幾年後要用（年）</small><input id="ey3" data-s="ey3" type="number" inputmode="numeric" min="0" max="50" autocomplete="off"></label>
+      <label class="fld"><small>這段要用多少（元）</small><input id="ea3" data-s="ea3" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"></label>
+      <div class="zn-hint" id="ey3w"></div><div class="zn-hint" id="ea3w"></div>
+      <label class="fld full"><small>這段已經存了多少（選填，沒有就留空）</small><input id="es3" data-s="es3" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"></label>
+      <div class="zn-hint full" id="es3w"></div>
+    </div>
+    <div class="zn-st" id="eo3">—</div>
+  </div>
+  <div class="zn-res">
+    <div class="full"><div class="k">教育金那本，現在每月要撥</div><div class="v"><span id="et">0</span><small>元</small></div><div class="d" id="etd">幾段加起來；沒算利息，也不是建議金額</div></div>
+  </div>
+</div>
+<div class="pos"><p><b>學姊的假設：</b>孩子 5 歲，<span class="nw">8 年後要用到 60 萬。</span>中間 8 年，<span class="nw">共 96 個月。</span><span class="nw">600,000 ÷ 96 ＝ 6,250，</span><span class="nw">每月約撥 6,250。</span></p><p>沒算利息，也不是建議金額。</p></div>
+</section>
+
+<section class="sec fade" id="s2"><span class="sec-tag">工具二</span><h2>退休那本，三個數字換算</h2>
+<p>想要的退休生活，換成三個數字：每月多花多少、付幾年、距離退休幾個月。三個數字填進去，頁面換算現在每月要撥多少。</p>
+<div class="zn-box">
+  <div class="zn-fx">每月要撥 ＝ <span class="nw">每月多花多少 × 12</span> <span class="nw">× 付幾年</span> <span class="nw">÷ 距離退休幾個月</span><br>算出來有小數就<b>無條件進位</b>到元；沒算利息。</div>
+  <div class="zn-row"><label class="zn-lb" for="rx">一、每月多花多少<small>想要的退休生活，每個月要多花的錢</small></label><div class="zn-in"><input id="rx" data-s="rx" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off" placeholder="自己填"><span>元</span></div><div class="zn-hint" id="rxw"></div></div>
+  <div class="zn-row"><label class="zn-lb" for="ry">二、這筆要付幾年<small>你自己的假設</small></label><div class="zn-in"><input id="ry" data-s="ry" type="number" inputmode="numeric" min="0" max="60" autocomplete="off" placeholder="自己填"><span>年</span></div><div class="zn-hint" id="ryw"></div></div>
+  <div class="zn-row"><label class="zn-lb" for="rz">三、距離退休還有幾年<small>可以填一位小數，頁面幫你換成幾個月</small></label><div class="zn-in"><input id="rz" data-s="rz" type="number" inputmode="decimal" step="0.1" min="0" max="60" autocomplete="off" placeholder="自己填"><span>年</span></div><div class="zn-hint" id="rzw"></div></div>
+  <div class="zn-out3">
+    <div class="ln"><span>總共要準備<small>每月多花多少 × 12 × 付幾年</small></span><span class="v" id="r1">—</span></div>
+    <div class="ln"><span>距離退休幾個月</span><span class="v" id="r2">—</span></div>
+    <div class="ln hi"><span>現在每月要撥<small>無條件進位，沒算利息</small></span><span class="v" id="r3">—</span></div>
+  </div>
+  <div class="zn-st" id="rst">—</div>
+  <div class="zn-btns"><button type="button" class="btn2" id="rbring" disabled>把算出來的數字帶到退休帳</button></div>
+  <div class="zn-row" style="margin-top:6px;border-top:1px dashed var(--line)"><label class="zn-lb" for="rm"><span class="zn-c4 c-t"></span>退休帳每月撥多少<small>先放學姊的假設 5,000；可以自己改，<span class="nw">或用上面算出來的帶入</span></small></label><div class="zn-in zn-lg"><input id="rm" data-s="rm" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off" value="5000"><span>元</span></div><div class="zn-hint" id="rmw"></div></div>
+</div>
+<div class="pos"><p><b>學姊的假設：</b>退休帳每月撥 5,000。這頁不重算，5,000 是示範，請換成自己的。</p></div>
+</section>
+
+<section class="sec fade" id="s3"><span class="sec-tag">工具三</span><h2>兩本帳，同一天一起撥</h2>
+<p>每本寫下每月撥多少、哪一天撥、放哪個戶頭。各一個戶頭，各自固定日撥款，不互相挪。</p>
+<div class="zn-bk2">
+  <div class="zn-bk-hd"><span class="zn-bk-nm"><span class="zn-c4 c-e"></span>教育金帳</span><span class="zn-money"><span id="be">—</span><small>元／月</small></span></div>
+  <div class="zn-bk-ds">先帶入工具一算出來的合計；<span class="nw">實際撥的不一樣，</span><span class="nw">可以自己改</span></div>
+  <div class="zn-row"><label class="zn-lb" for="em">教育金帳實際每月撥<small>改過的話，按重新帶入就回到工具一的合計</small></label><div class="zn-in"><input id="em" data-s="em" type="number" inputmode="numeric" min="0" max="99999999" autocomplete="off"><span>元</span></div><div class="zn-hint" id="emw"></div></div>
+  <div class="zn-btns" style="margin-top:0"><button type="button" class="btn2" id="ebring" style="margin-top:0">重新帶入</button></div>
+  <div class="zn-g2">
+    <label class="fld"><small>每月幾號撥</small><input id="d1" data-s="d1" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="例：5"></label>
+    <label class="fld"><small>放哪個戶頭</small><input id="n1" data-s="n1" type="text" maxlength="20" autocomplete="off" placeholder="例：教育金戶頭"></label>
+    <div class="zn-hint full" id="d1w"></div>
+  </div>
+</div>
+<div class="zn-bk2 t">
+  <div class="zn-bk-hd"><span class="zn-bk-nm"><span class="zn-c4 c-t"></span>退休帳</span><span class="zn-money"><span id="bt">—</span><small>元／月</small></span></div>
+  <div class="zn-bk-ds">每月撥多少：帶入工具二的「退休帳每月撥多少」</div>
+  <div class="zn-g2">
+    <label class="fld"><small>每月幾號撥</small><input id="d2" data-s="d2" type="number" inputmode="numeric" min="1" max="31" autocomplete="off" placeholder="例：5"></label>
+    <label class="fld"><small>放哪個戶頭</small><input id="n2" data-s="n2" type="text" maxlength="20" autocomplete="off" placeholder="例：退休戶頭"></label>
+    <div class="zn-hint full" id="d2w"></div>
+  </div>
+</div>
+<p class="tipline">戶頭寫自己認得的名字就好，不用填帳號。</p>
+<div class="zn-res">
+  <div class="full"><div class="k">兩本加起來，每月要撥</div><div class="v"><span id="tt">0</span><small>元</small></div><div class="d" id="ttd">—</div></div>
+</div>
+<div class="zn-st" id="bst">—</div>
+<div class="pos"><p><b>學姊的假設：</b><span class="nw">6,250 ＋ 5,000 ＝ 11,250，</span><span class="nw">兩本加起來每月 1 萬 1 千多。</span>有小孩的學弟妹可以這樣排：<span class="nw">發薪日當天兩本一起撥，</span><span class="nw">先撥再花。</span></p><p>學姊假設的數字，每個人不同。</p></div>
+</section>
+
+<section class="sec fade" id="s4"><span class="sec-tag">小流程</span><h2>兩本都撥不滿的時候</h2><p>先縮小、再調高。照這三步走，做完一步勾一格。</p>
+<div class="cklist">
+  <label class="ck"><input type="checkbox" data-s="k0"><span>一、兩本都先縮小一點，把上面的每月撥多少改成撥得出來的數字。</span></label>
+  <label class="ck"><input type="checkbox" data-s="k1"><span>二、不讓任何一本變成 0。</span></label>
+  <label class="ck"><input type="checkbox" data-s="k2"><span>三、等收入多一些，再把<span class="nw">兩本一起往上調。</span></span></label>
+</div>
+<p class="zn-prog">做了 <b id="pg">0</b> / 3</p>
+<div class="zn-btns"><button type="button" class="btn2 solid" id="cp">複製我填的，貼到備忘錄</button><button type="button" class="btn2" data-clear>清空重填</button></div>
+<p class="tipline">先收藏這頁，發薪日那天打開來填。</p>
+</section>
+
+  <section class="inst" id="cta">
+    <div class="kk">算完之後</div>
+    <h2>表填到一半<br><span class="g">回私訊跟學姊說</span></h2>
+    <p class="lead">學姊在私訊陪你把表填完。</p>
+    <h3>私訊可以一起聊</h3>
+    <div class="fit">
+      <div class="f">孩子每一段要用多少，自己怎麼估</div>
+      <div class="f">退休那本的三個數字，卡在哪一個</div>
+      <div class="f">兩本都撥不滿，各縮到多少</div>
+    </div>
+    <div class="btn-wrap">
+      <a class="skbtn" href="https://line.me/ti/p/@570ojvkp" target="_blank" rel="noopener noreferrer">加 LINE，學姊陪你把表填完 →</a>
+      <div class="btn-note">LINE ID：@570ojvkp｜也可以直接回 IG 私訊 @cn91135</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="fa">之之 你的財商學姊 @cn91135</div>
+    <div class="fc">Instagram：@cn91135<br>一般觀念分享，數字為假設，不構成投資或理財建議。<br>你填的數字只留在你的手機上，不會傳出去；聊天也不提供個別投資建議。</div>
+  </footer>
+</div>
+
+<script>
+var SK='zn-two-books-v1';
+function copyOut(text,btn){var lb=btn.getAttribute('data-l')||btn.textContent;btn.setAttribute('data-l',lb);function done(){btn.textContent='已複製，貼到備忘錄吧';btn.classList.add('ok');setTimeout(function(){btn.textContent=lb;btn.classList.remove('ok')},2400)}function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='0';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(t)}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+/* 讀欄位：先四捨五入取整（有小數會提示）；負數、超過上限都標成 bad，不靜靜當 0 */
+var MAXV=99999999;
+function rd(el,max){var s=String(el&&el.value||'').replace(/,/g,'').trim();if(s==='')return {v:0,e:true,bad:''};var x=parseFloat(s);if(isNaN(x)||!isFinite(x))return {v:0,e:true,bad:''};if(x<0)return {v:0,bad:'neg'};var dec=x!==Math.round(x);x=Math.round(x);if(x>(max||MAXV))return {v:0,bad:'big'};return {v:x,e:false,bad:'',dec:dec}}
+var BADMSG={neg:'不能填負數',big:'數字太大，請確認'},BADST={neg:'不能填負數，改好才算得出來。',big:'有一格數字太大，請確認。'};
+function fmt(x){return Math.round(x).toLocaleString('zh-TW')}
+function wan(x){if(!x)return '';if(x>=10000){var w=Math.floor(x/1000)/10;return (x%1000===0?'＝':'約 ')+w.toLocaleString('zh-TW')+' 萬'}return ''}
+/* 沒整除時的約數：一位小數四捨五入後跟整數部分一樣，就寫「略多於」，避免「≈ 6,250，進位 6,251」看起來對不上 */
+function apx(n,m,per){if(n%m===0)return '＝ '+fmt(per);var f=Math.floor(n/m),r=Math.round(n/m*10)/10;return (r===f?'略多於 '+fmt(f):'≈ '+r.toLocaleString('zh-TW'))+'，無條件進位'}
+/* 一位小數的欄位（距離退休幾年） */
+function rd1(el,max){var s=String(el&&el.value||'').replace(/,/g,'').trim();if(s==='')return {v:0,e:true,bad:''};var x=parseFloat(s);if(isNaN(x)||!isFinite(x))return {v:0,e:true,bad:''};if(x<0)return {v:0,bad:'neg'};var y=Math.round(x*10)/10;if(y>max)return {v:0,bad:'big'};return {v:y,e:false,bad:'',dec:Math.abs(y-x)>1e-9}}
+function hint(id,r,extra){var h=document.getElementById(id);if(!h)return;var t=r.bad?BADMSG[r.bad]:(r.dec?'有小數，先四捨五入成 '+fmt(r.v):(extra!==undefined?extra:wan(r.v)));h.textContent=t;h.classList.toggle('bad',!!r.bad)}
+/* 記住自填值：只存在這台手機的瀏覽器裡（localStorage），不送出 */
+var ST={};
+try{ST=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){ST={}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(ST))}catch(e){}}
+function bindStore(root){(root||document).querySelectorAll('[data-s]').forEach(function(el){var k=el.getAttribute('data-s');if(ST[k]!=null){if(el.type==='checkbox')el.checked=!!ST[k];else el.value=ST[k]}var h=function(){ST[k]=el.type==='checkbox'?el.checked:el.value;save()};el.addEventListener('input',h);el.addEventListener('change',h)})}
+function clearAll(){if(!confirm('清空這頁你填的所有數字？'))return;try{localStorage.removeItem(SK)}catch(e){}location.reload()}
+document.querySelectorAll('[data-clear]').forEach(function(b){b.addEventListener('click',clearAll)});
+document.querySelectorAll('a[href^="#"]').forEach(function(link){link.addEventListener('click',function(e){var g=document.getElementById(link.getAttribute('href').slice(1));if(!g)return;e.preventDefault();g.classList.add('vis');g.scrollIntoView({behavior:'smooth',block:'start'})})});
+var fc=document.getElementById('float-cta'),inst=document.getElementById('cta');
+if(fc&&inst&&'IntersectionObserver' in window){new IntersectionObserver(function(es){fc.classList.toggle('hide',es[0].isIntersecting)},{threshold:0.05}).observe(inst)}
+function reveal(){var vh=window.innerHeight;document.querySelectorAll('.fade:not(.vis)').forEach(function(el){if(el.getBoundingClientRect().top<vh)el.classList.add('vis')})}
+window.addEventListener('scroll',reveal,{passive:true});window.addEventListener('load',reveal);reveal();
+setTimeout(function(){document.querySelectorAll('.fade').forEach(function(el){el.classList.add('vis')})},2500);
+
+function $(i){return document.getElementById(i)}
+bindStore();
+var SEGS=[1,2,3],SEGV={},EDU=null,EDUBAD='',EDUPEND=0,RPER=null;
+/* 工具一：教育金分段。每段＝（要用多少−已存）÷（幾年×12），無條件進位到元 */
+function edu(){var ra=rd($('age'),30),age=ra.v,ageOK=!ra.e&&!ra.bad;hint('agew',ra,'');
+  var tot=0,any=false,bad='',pend=0;
+  SEGS.forEach(function(i){var ry=rd($('ey'+i),50),rA=rd($('ea'+i)),rS=rd($('es'+i)),o=$('eo'+i),h=$('eh'+i);
+    hint('ey'+i+'w',ry,(!ry.e&&!ry.bad&&ry.v>0)?'＝ '+fmt(ry.v*12)+' 個月':'');hint('ea'+i+'w',rA);hint('es'+i+'w',rS);
+    h.textContent=(ageOK&&!ry.e&&!ry.bad)?'孩子 '+(age+ry.v)+' 歲要用':'';
+    SEGV[i]=null;
+    var b=ry.bad||rA.bad||rS.bad;
+    if(b){bad=bad||b;o.className='zn-st no';o.textContent=BADST[b];return}
+    if(ry.e&&rA.e&&rS.e){o.className='zn-st';o.textContent='這段還沒填；沒有這一段就留空。';return}
+    if(rA.e||rA.v===0){pend++;o.className='zn-st';o.textContent='填上這段要用多少，才算得出每月撥多少。';return}
+    var need=rA.v-rS.v;
+    if(need<=0){any=true;SEGV[i]=0;o.className='zn-st ok';o.innerHTML='已經存了 <b>'+fmt(rS.v)+'</b> 元，這段要用的錢已經存到，每月不用再撥。';return}
+    if(ry.e){pend++;o.className='zn-st';o.textContent='填上幾年後要用，才算得出每月撥多少。';return}
+    if(ry.v===0){pend++;o.className='zn-st no';o.textContent='0 年後就要用，沒有月份可以分，算不出每月撥多少。回頭確認這段幾年後要用。';return}
+    var m=ry.v*12,per=Math.floor((need+m-1)/m),exact=need%m===0;
+    any=true;SEGV[i]=per;tot+=per;o.className='zn-st';
+    o.innerHTML=(rS.v>0?'<span class="nw">'+fmt(rA.v)+' − 已存 '+fmt(rS.v)+' ＝ '+fmt(need)+'，</span>':'')+'<span class="nw">'+fmt(need)+' ÷ '+fmt(m)+' 個月 '+apx(need,m,per)+'，</span><span class="nw">每月約撥 <b>'+fmt(per)+'</b> 元</span>'});
+  EDUBAD=bad;EDUPEND=pend;EDU=(bad||!any)?null:tot;
+  $('et').textContent=EDU===null?'—':fmt(EDU);
+  $('etd').textContent=bad?BADST[bad]:!any?(pend?'還有段落沒填完，填完就會算出來':'填上第 1 段，就會算出來'):pend?'有還沒填完的段落，沒算進合計；沒算利息，也不是建議金額':'幾段加起來；沒算利息，也不是建議金額';
+  $('etd').style.color=bad?'var(--no)':'';
+  books()}
+/* 工具二：退休那本，三個數字換算（沿用 30+ 退休系列的算法），無條件進位到元 */
+function ret(){var rx=rd($('rx')),ry=rd($('ry'),60),rz=rd1($('rz'),60),st=$('rst');
+  hint('rxw',rx);hint('ryw',ry,'');var rzh=$('rzw');rzh.textContent=rz.bad?BADMSG[rz.bad]:(rz.e?'':(rz.dec?'先取到一位小數：'+rz.v+' 年，':'')+'＝ '+fmt(Math.round(rz.v*12))+' 個月');rzh.classList.toggle('bad',!!rz.bad);
+  var bad=rx.bad||ry.bad||rz.bad,tot=rx.v*12*ry.v,m=Math.round(rz.v*12);RPER=null;
+  $('r1').textContent=(bad||rx.e||ry.e)?'—':fmt(tot)+' 元';$('r2').textContent=(bad||rz.e)?'—':fmt(m)+' 個月';$('r3').textContent='—';
+  if(bad){st.className='zn-st no';st.textContent=BADST[bad]}
+  else if(rx.e||ry.e||rz.e){st.className='zn-st';st.innerHTML=(rx.e&&ry.e&&rz.e)?'三個數字填上，<span class="nw">就會換算現在每月要撥多少。</span>':'還差'+[rx.e?'每月多花多少':'',ry.e?'付幾年':'',rz.e?'距離退休幾年':''].filter(Boolean).join('、')+'，填上就會換算。'}
+  else if(m===0){st.className='zn-st no';st.textContent='距離退休換成月數是 0，沒有月份可以分，算不出每月撥多少。'}
+  else if(tot===0){st.className='zn-st';st.textContent='每月多花 0 元或付 0 年，總共要準備 0 元，這本不用另外換算。'}
+  else{var per=Math.floor((tot+m-1)/m),exact=tot%m===0;RPER=per;$('r3').textContent='約 '+fmt(per)+' 元';st.className='zn-st ok';
+    st.innerHTML='<span class="nw">'+fmt(tot)+' ÷ '+fmt(m)+' 個月 '+apx(tot,m,per)+'，</span><span class="nw">每月約撥 <b>'+fmt(per)+'</b> 元。</span>'}
+  $('rbring').disabled=RPER===null;books()}
+/* 工具三：兩本帳合計＋撥款日 */
+function day(id){var r=rd($(id),31);if(!r.bad&&!r.e&&r.v<1)r={v:0,bad:'day'};return r}
+function books(){var R=rd($('rm')),st=$('bst');hint('rmw',R);
+  if(!MANE)$('em').value=EDU===null?'':EDU;
+  var E=rd($('em'));hint('emw',E,(MANE&&EDU!==null&&!E.e&&!E.bad&&E.v!==EDU)?'工具一算出來是 '+fmt(EDU)+' 元':'');
+  var d1=day('d1'),d2=day('d2');[['d1',d1],['d2',d2]].forEach(function(p){var h=$(p[0]+'w'),r=p[1];h.textContent=r.bad==='neg'?'不能填負數':r.bad?'撥款日請填 1 到 31':r.dec?'有小數，先四捨五入成 '+r.v+' 號':(r.e?'':'每月 '+r.v+' 號撥');h.classList.toggle('bad',!!r.bad)});
+  $('be').textContent=(E.e||E.bad)?'—':fmt(E.v);$('bt').textContent=(R.e||R.bad)?'—':fmt(R.v);
+  var ok=!E.e&&!E.bad&&!R.e&&!R.bad,T=ok?E.v+R.v:0,pn=!MANE&&EDUPEND;
+  $('tt').textContent=ok?fmt(T):'—';
+  $('ttd').innerHTML=(ok?'<span class="nw">教育金 '+fmt(E.v)+' ＋ 退休 '+fmt(R.v)+' ＝ '+fmt(T)+'</span>':'—')+(pn?'<br><span class="nw">教育金有一段沒填完，</span><span class="nw">沒算進合計</span>':'');
+  if(R.bad||E.bad){st.className='zn-st no';st.textContent=BADST[R.bad||E.bad]}
+  else if(E.e&&!MANE&&EDUBAD){st.className='zn-st no';st.textContent='教育金分段欄有一格要改，改好才算得出兩本合計。'}
+  else if(E.e){st.className='zn-st';st.textContent='教育金帳還沒有數字，先填上面的分段欄，或直接填實際每月撥多少。'}
+  else if(R.e){st.className='zn-st';st.textContent='填上退休帳每月撥多少，就會算出兩本合計。'}
+  else if(E.v===0&&R.v===0){st.className='zn-st no';st.textContent='兩本都是 0。撥不滿的時候，可以先把兩本都縮小一點，不讓任何一本變成 0（看下面的小流程）。'}
+  else if(E.v===0||R.v===0){st.className='zn-st no';st.textContent=(E.v===0?'教育金':'退休')+'那本是 0。'+(E.v===0?'如果是分段都已經存到，就不用撥；如果是撥不滿，':'撥不滿的時候，')+'可以先把兩本都縮小一點，不讓任何一本變成 0（看下面的小流程）。'}
+  else{st.className='zn-st ok';st.innerHTML='兩本加起來，每月撥 <b>'+fmt(T)+'</b> 元。'+((!d1.e&&!d1.bad&&!d2.e&&!d2.bad&&d1.v!==d2.v)?'兩本的撥款日不一樣；有小孩的學弟妹可以這樣排：發薪日當天兩本一起撥，先撥再花。':'')}
+}
+/* 教育金帳實際每月撥：沒手改就跟著工具一合計；手改後不動，按重新帶入才回去（照 mortgage-four 預備格 Q 欄） */
+var MANE=ST.em!=null&&ST.em!=='';
+$('em').addEventListener('input',function(){MANE=$('em').value!=='';books()});
+$('ebring').addEventListener('click',function(){MANE=false;delete ST.em;save();books()});
+['age'].concat(SEGS.map(function(i){return 'ey'+i}),SEGS.map(function(i){return 'ea'+i}),SEGS.map(function(i){return 'es'+i})).forEach(function(k){$(k).addEventListener('input',edu)});
+['rx','ry','rz'].forEach(function(k){$(k).addEventListener('input',ret)});
+['rm','d1','d2'].forEach(function(k){$(k).addEventListener('input',books)});
+$('rbring').addEventListener('click',function(){if(RPER===null)return;$('rm').value=RPER;$('rm').dispatchEvent(new Event('input',{bubbles:true}))});
+ret();edu();
+function prog(){var c=0;document.querySelectorAll('.ck input').forEach(function(i){i.closest('.ck').classList.toggle('on',i.checked);if(i.checked)c++});$('pg').textContent=c}
+document.querySelectorAll('.ck input').forEach(function(i){i.addEventListener('change',prog)});prog();
+function yuan(r){return (r.e||r.bad)?'（還沒填）':fmt(r.v)+' 元'}
+function txt(id){var v=String($(id).value||'').trim();return v||'（還沒填）'}
+function dd(id){var r=day(id);return (r.e||r.bad)?'（還沒填）':'每月 '+r.v+' 號'}
+$('cp').addEventListener('click',function(){var ra=rd($('age'),30),L=['《兩本帳表》（數字為假設，換成自己的；沒算利息）','【教育金那本】孩子現在 '+((ra.e||ra.bad)?'（還沒填）':ra.v+' 歲')];
+  SEGS.forEach(function(i){var ry=rd($('ey'+i),50),rA=rd($('ea'+i)),rS=rd($('es'+i));if(ry.e&&rA.e&&rS.e)return;
+    L.push('第 '+i+' 段：'+((ry.e||ry.bad)?'（幾年後還沒填）':ry.v+' 年後'+($('eh'+i).textContent?'（'+$('eh'+i).textContent.replace('要用','')+'）':''))+'要用 '+yuan(rA)+(rS.v>0&&!rS.bad?'，已存 '+fmt(rS.v)+' 元':'')+'，'+(SEGV[i]===null?'每月撥：（還算不出來）':'每月約撥 '+fmt(SEGV[i])+' 元'))});
+  L.push('教育金每月合計 '+(EDU===null?'（還算不出來）':fmt(EDU)+' 元'));
+  var rx=rd($('rx')),ry=rd($('ry'),60),rz=rd1($('rz'),60);
+  if(!(rx.e&&ry.e&&rz.e))L.push('【退休那本】每月多花 '+yuan(rx)+'、付 '+((ry.e||ry.bad)?'（還沒填）':ry.v+' 年')+'、距離退休 '+((rz.e||rz.bad)?'（還沒填）':rz.v+' 年（'+Math.round(rz.v*12)+' 個月）')+'，'+(RPER===null?'換算：（還算不出來）':'換算每月約撥 '+fmt(RPER)+' 元'));
+  L.push('教育金帳實際每月撥 '+yuan(rd($('em'))));
+  L.push('退休帳每月撥 '+yuan(rd($('rm'))));
+  L.push('兩本合計每月 '+($('tt').textContent==='—'?'（還算不出來）':$('tt').textContent+' 元'));
+  L.push('教育金帳：'+dd('d1')+'撥，戶頭 '+txt('n1'));
+  L.push('退休帳：'+dd('d2')+'撥，戶頭 '+txt('n2'));
+  copyOut(L.join('\n'),this)});
+</script>
+</body>
+</html>

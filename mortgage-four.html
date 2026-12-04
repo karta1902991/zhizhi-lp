@@ -601,9 +601,9 @@ function cover(){var rn=rd($('N')),rq=rd($('Q')),N=rn.v,Q=rq.v,cv=$('cv'),eq=$('
   var bad=rn.bad||rq.bad||(!MAN.N&&UP.N)||(!MAN.Q&&UP.Q)||'';
   if(bad)msg=BADST[bad];else if(N<=0)msg='填上每月必要花費，才算得出要幾個月。';else if(Q<=0)msg='填上預備格每月撥多少，才算得出要幾個月。';
   if(msg){cv.style.display='block';cv.textContent=msg;$('mon').textContent='—';eq.textContent='—';return}
-  cv.style.display='none';var x=N/Q,m=Math.ceil(x-1e-9),r=Math.round(x*10)/10,exact=N%Q===0;
+  cv.style.display='none';var x=N/Q,m=Math.ceil(x-1e-9),r=Math.round(x*10)/10,exact=N%Q===0;var rs=(!exact&&r===Math.floor(x))?'略多於 '+r.toLocaleString('zh-TW'):r.toLocaleString('zh-TW');
   $('mon').textContent=fmt(m);
-  eq.innerHTML='<span class="nw">'+fmt(N)+' ÷ '+fmt(Q)+(exact?' ＝ ':' ≈ ')+r.toLocaleString('zh-TW')+'</span>'+(exact?'':'，<span class="nw">無條件進位</span>')+'，<span class="nw">約 <b>'+fmt(m)+'</b> 個月</span><span class="nw">存滿 1 個月的量</span>'}
+  eq.innerHTML='<span class="nw">'+fmt(N)+' ÷ '+fmt(Q)+(exact?' ＝ '+rs:(r===Math.floor(x)?' '+rs:' ≈ '+rs))+'</span>'+(exact?'':'，<span class="nw">無條件進位</span>')+'，<span class="nw">約 <b>'+fmt(m)+'</b> 個月</span><span class="nw">存滿 1 個月的量</span>'}
 ['inc'].concat(CELLS).forEach(function(k){$(k).addEventListener('input',four)});
 $('rf').addEventListener('click',function(){['N','Q'].forEach(function(k){MAN[k]=false;delete ST[k]});save();four()});
 four();
